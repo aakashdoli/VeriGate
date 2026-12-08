@@ -28,3 +28,4 @@ testpaths = ["tests", "tasks"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["tests/buggy"]

@@ -3,7 +3,7 @@
 `built` flips to True as each layer module is implemented; the dashboard reads this list.
 """
 LAYERS = [
-    {"id": 1, "name": "Static analysis", "tools": "ruff, mypy", "built": False},
+    {"id": 1, "name": "Static analysis", "tools": "ruff, mypy", "built": True},
     {"id": 2, "name": "Security", "tools": "bandit, pip-audit", "built": False},
     {"id": 3, "name": "Unit tests", "tools": "pytest", "built": True},
     {"id": 4, "name": "BDD scenarios", "tools": "pytest-bdd", "built": True},
