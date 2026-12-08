@@ -1,0 +1,30 @@
+[project]
+name = "verigate"
+version = "0.1.0"
+description = "Multi-layer verification of LLM-generated code"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "pytest>=8", "pytest-bdd>=7", "hypothesis>=6.100",
+  "mutmut>=2.5,<3", "ruff>=0.6", "mypy>=1.11",
+  "bandit>=1.7", "pip-audit>=2.7", "crosshair-tool>=0.0.70",
+  "streamlit>=1.38", "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.40", "google-genai>=0.3", "anthropic>=0.40"]
+
+[project.scripts]
+verigate = "verigate.cli:main"   # gives us the `verigate run ...` command
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["verigate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "tasks"]
+
+[tool.ruff]
+line-length = 100

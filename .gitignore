@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+mutants/
+.mutmut-cache
+# secrets: API keys live only in environment variables / a local .env
+.env
+# raw experiment outputs (large); summaries are committed separately
+results/raw/
+*.egg-info/
