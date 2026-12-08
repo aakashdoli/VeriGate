@@ -6,7 +6,7 @@ LAYERS = [
     {"id": 1, "name": "Static analysis", "tools": "ruff, mypy", "built": False},
     {"id": 2, "name": "Security", "tools": "bandit, pip-audit", "built": False},
     {"id": 3, "name": "Unit tests", "tools": "pytest", "built": True},
-    {"id": 4, "name": "BDD scenarios", "tools": "pytest-bdd", "built": False},
+    {"id": 4, "name": "BDD scenarios", "tools": "pytest-bdd", "built": True},
     {"id": 5, "name": "Property-based tests", "tools": "Hypothesis", "built": False},
     {"id": 6, "name": "Differential testing", "tools": "vs reference.py", "built": False},
     {"id": 7, "name": "Fuzzing", "tools": "Hypothesis (random inputs)", "built": False},
