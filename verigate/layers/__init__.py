@@ -8,7 +8,7 @@ LAYERS = [
     {"id": 3, "name": "Unit tests", "tools": "pytest", "built": True},
     {"id": 4, "name": "BDD scenarios", "tools": "pytest-bdd", "built": True},
     {"id": 5, "name": "Property-based tests", "tools": "Hypothesis", "built": True},
-    {"id": 6, "name": "Differential testing", "tools": "vs reference.py", "built": False},
+    {"id": 6, "name": "Differential testing", "tools": "vs reference.py", "built": True},
     {"id": 7, "name": "Fuzzing", "tools": "Hypothesis (random inputs)", "built": False},
     {"id": 8, "name": "Fault simulation", "tools": "loss / delay / reorder / clock jitter",
      "built": False},

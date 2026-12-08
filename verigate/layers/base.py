@@ -47,6 +47,9 @@ def run_pytest(
     # nothing collected) counts as a failure of the AI answer.
     status = "pass" if r.returncode == 0 else "fail"
     summary = [ln for ln in r.stdout.splitlines() if ln.startswith(("FAILED", "ERROR"))]
+    # The first assertion message of each failure, e.g. "call 3: available(...) returned ..."
+    summary += [ln[1:].strip() for ln in r.stdout.splitlines()
+                if ln.startswith("E ") and "AssertionError:" in ln]
     tail = r.stdout.strip().splitlines()[-1:] if r.stdout.strip() else [r.stderr[-500:]]
     return LayerResult(layer, name, status, "\n".join(summary + _examples(r.stdout) + tail))
 
