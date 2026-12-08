@@ -4,7 +4,7 @@
 """
 LAYERS = [
     {"id": 1, "name": "Static analysis", "tools": "ruff, mypy", "built": True},
-    {"id": 2, "name": "Security", "tools": "bandit, pip-audit", "built": False},
+    {"id": 2, "name": "Security", "tools": "bandit, pip-audit", "built": True},
     {"id": 3, "name": "Unit tests", "tools": "pytest", "built": True},
     {"id": 4, "name": "BDD scenarios", "tools": "pytest-bdd", "built": True},
     {"id": 5, "name": "Property-based tests", "tools": "Hypothesis", "built": True},
