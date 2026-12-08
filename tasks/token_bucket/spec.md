@@ -31,3 +31,4 @@ class TokenBucket:
 
 Raise `ValueError` if `capacity <= 0`, if `rate < 0`, or if `n <= 0`.
 `rate == 0` is allowed (the bucket never refills).
+Inputs are finite numbers; other inputs are undefined behaviour.

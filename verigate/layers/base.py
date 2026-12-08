@@ -47,18 +47,26 @@ def run_pytest(
     # nothing collected) counts as a failure of the AI answer.
     status = "pass" if r.returncode == 0 else "fail"
     summary = [ln for ln in r.stdout.splitlines() if ln.startswith(("FAILED", "ERROR"))]
-    # The first assertion message of each failure, e.g. "call 3: available(...) returned ..."
-    summary += [ln[1:].strip() for ln in r.stdout.splitlines()
-                if ln.startswith("E ") and "AssertionError:" in ln]
+    # Unique exception messages (AssertionError, OverflowError, etc., including ExceptionGroups)
+    errors = [t for ln in r.stdout.splitlines() if (t := _failure_line(ln)) and "Error:" in t]
+    summary += list(dict.fromkeys(errors))
     tail = r.stdout.strip().splitlines()[-1:] if r.stdout.strip() else [r.stderr[-500:]]
     return LayerResult(layer, name, status, "\n".join(summary + _examples(r.stdout) + tail))
+
+
+def _failure_line(ln: str) -> str | None:
+    """Strip pytest's failure prefix ('E ' or ExceptionGroup's '| ') from a line."""
+    if ln.startswith("E "):
+        return ln[1:].strip()
+    stripped = ln.lstrip()
+    return stripped[2:].strip() if stripped.startswith("| ") else None
 
 
 def _examples(out: str) -> list[str]:
     """Copy Hypothesis's shrunk counter-examples (needs --tb=short) into the evidence."""
     keep, inside = [], False
     for ln in out.splitlines():
-        text = ln[1:].strip() if ln.startswith("E ") else None
+        text = _failure_line(ln)
         if text and text.startswith(("Failing test case", "Falsifying example")):
             inside = True
         elif text is None or not text:
