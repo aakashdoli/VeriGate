@@ -3,7 +3,9 @@ from hypothesis import given, settings
 
 from . import properties as P
 
-common = settings(max_examples=300, deadline=None)
+# database=None: don't replay failures saved by earlier runs, so every run is independent.
+# The random seed is fixed by the caller (--hypothesis-seed) for reproducibility.
+common = settings(max_examples=300, deadline=None, database=None)
 
 
 @common

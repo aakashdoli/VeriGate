@@ -25,7 +25,8 @@ class LayerResult:
 
 
 def run_pytest(
-    layer: int, name: str, task: str, impl: Path, test_file: str, timeout: float = 60
+    layer: int, name: str, task: str, impl: Path, test_file: str, timeout: float = 60,
+    extra_args: tuple[str, ...] = (),
 ) -> LayerResult:
     """Run tasks/<task>/<test_file> against `impl` inside the sandbox.
 
@@ -35,7 +36,7 @@ def run_pytest(
     target = TASKS / task / test_file
     r = sandbox.run(
         [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-         "--tb=line", "-rfE", str(target)],
+         "--tb=line", "-rfE", *extra_args, str(target)],
         timeout=timeout,
         cwd=ROOT,
         env={"VERIGATE_IMPL": str(impl.resolve()), "PYTHONPATH": str(ROOT)},
@@ -47,4 +48,18 @@ def run_pytest(
     status = "pass" if r.returncode == 0 else "fail"
     summary = [ln for ln in r.stdout.splitlines() if ln.startswith(("FAILED", "ERROR"))]
     tail = r.stdout.strip().splitlines()[-1:] if r.stdout.strip() else [r.stderr[-500:]]
-    return LayerResult(layer, name, status, "\n".join(summary + tail))
+    return LayerResult(layer, name, status, "\n".join(summary + _examples(r.stdout) + tail))
+
+
+def _examples(out: str) -> list[str]:
+    """Copy Hypothesis's shrunk counter-examples (needs --tb=short) into the evidence."""
+    keep, inside = [], False
+    for ln in out.splitlines():
+        text = ln[1:].strip() if ln.startswith("E ") else None
+        if text and text.startswith(("Failing test case", "Falsifying example")):
+            inside = True
+        elif text is None or not text:
+            inside = False
+        if inside and text and not text.startswith("#"):
+            keep.append(text.split("  #")[0])  # drop Hypothesis's "# or any other" notes
+    return keep
