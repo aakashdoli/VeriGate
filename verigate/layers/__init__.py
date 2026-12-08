@@ -12,5 +12,5 @@ LAYERS = [
     {"id": 7, "name": "Fuzzing", "tools": "Hypothesis (random inputs)", "built": True},
     {"id": 8, "name": "Fault simulation", "tools": "loss / delay / reorder / clock jitter",
      "built": True},
-    {"id": 9, "name": "Bounded formal checks", "tools": "CrossHair / Z3", "built": False},
+    {"id": 9, "name": "Bounded formal checks", "tools": "CrossHair / Z3", "built": True},
 ]
